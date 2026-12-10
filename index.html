@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Το Στέκι — Μεζεδοπωλείο</title>
 
+  <!-- Custom Favicon: Το μαύρο έμβλημα του λογοτύπου αντί της προεπιλεγμένης γκρι υδρογείου -->
+  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104'%3E%3Crect x='12' y='0' width='80' height='104' fill='%230A0A0A'/%3E%3Cpath d='M36 0C36 23 55 42 78 42C83 42 87.5 41 92 39.2' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M50 6C50 20.5 61.5 32 76 32C82.5 32 88.2 29.5 92 25.5' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M30 0C30 24 43 35 43 58C43 76 38 90 38 104' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M12 36C24 36 32 40 32 54C32 66 25 73 19 75V104' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M12 71C15 73 17.5 74.5 19 75' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M56 54V69C56 73 58.5 75.5 61 76.5V104' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3Cpath d='M61 54V76.5' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3Cpath d='M66 54V69C66 73 63.5 75.5 61 76.5' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3Cpath d='M77 104V55C82 55 84 64 84 76C84 84 81 89 77 92' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3C/svg%3E" />
+
   <!-- Fallback γραμματοσειρά σε περίπτωση που δεν είναι εγκατεστημένη τοπικά η xmind -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,6 +48,7 @@
       line-height: 1.6;
     }
 
+    body.is-loading,
     body.menu-open {
       overflow: hidden;
     }
@@ -52,6 +56,47 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    /* ==========================================================================
+       INITIAL LOADING SCREEN (MINIMAL PRELOADER)
+       ========================================================================== */
+    .loader-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s;
+      will-change: opacity;
+    }
+
+    .loader-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-logo {
+      width: clamp(180px, 28vw, 290px);
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+      opacity: 0;
+      transform: scale(0.97);
+      animation: loaderReveal 0.85s var(--ease-out-expo) forwards;
+      will-change: opacity, transform;
+    }
+
+    @keyframes loaderReveal {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
 
     /* ==========================================================================
@@ -81,46 +126,23 @@
       align-items: center;
     }
 
-    /* Brand Lockup (Αρχιτεκτονική αποτύπωση του λογοτύπου χωρίς εξωτερικό broken link) */
+    /* Brand Logo Image (stekilogo.jpg) */
     .brand {
       justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 14px;
       transition: opacity 0.3s ease;
     }
 
     .brand:hover {
-      opacity: 0.7;
+      opacity: 0.72;
     }
 
-    .brand-emblem {
-      width: 34px;
-      height: 44px;
-      flex-shrink: 0;
+    .brand img {
+      height: 48px;
+      width: auto;
       display: block;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1;
-    }
-
-    .brand-title {
-      font-size: 23px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      color: var(--fg);
-    }
-
-    .brand-sub {
-      font-size: 10.5px;
-      font-weight: 400;
-      letter-spacing: 0.16em;
-      color: var(--fg);
-      margin-top: 5px;
-      text-align: center;
+      mix-blend-mode: multiply;
     }
 
     /* Desktop Menu */
@@ -413,17 +435,8 @@
         display: none;
       }
 
-      .brand-emblem {
-        width: 28px;
-        height: 36px;
-      }
-
-      .brand-title {
-        font-size: 19px;
-      }
-
-      .brand-sub {
-        font-size: 9px;
+      .brand img {
+        height: 38px;
       }
 
       .header-phone {
@@ -439,12 +452,8 @@
     }
 
     @media (max-width: 420px) {
-      .brand {
-        gap: 10px;
-      }
-      .brand-title {
-        font-size: 17px;
-        letter-spacing: 0.1em;
+      .brand img {
+        height: 33px;
       }
       .header-phone {
         font-size: 12px;
@@ -456,35 +465,20 @@
     }
   </style>
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- ================= INITIAL LOADING SCREEN ================= -->
+  <div class="loader-overlay" id="loader" aria-hidden="true">
+    <img src="stekilogo.jpg" alt="Το Στέκι Μεζεδοπωλείο" class="loader-logo" />
+  </div>
 
   <!-- ================= HEADER ================= -->
   <header class="site-header">
     <div class="header-inner">
 
-      <!-- Λογότυπο (Αρχιτεκτονική γεωμετρική απόδοση του σήματος) -->
+      <!-- Λογότυπο (stekilogo.jpg από το GitHub repository) -->
       <a href="#taytotita" class="brand" aria-label="Το Στέκι Αρχική">
-        <svg class="brand-emblem" viewBox="0 0 80 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="80" height="104" fill="#0A0A0A"/>
-          <!-- Καμπύλη πιάτου -->
-          <path d="M24 0C24 23 43 42 66 42C71 42 75.5 41 80 39.2" stroke="#FFFFFF" stroke-width="3.2"/>
-          <path d="M38 6C38 20.5 49.5 32 64 32C70.5 32 76.2 29.5 80 25.5" stroke="#FFFFFF" stroke-width="3.2"/>
-          <!-- Διαχωριστική ρευστή γραμμή -->
-          <path d="M18 0C18 24 31 35 31 58C31 76 26 90 26 104" stroke="#FFFFFF" stroke-width="3.2"/>
-          <!-- Ποτήρι -->
-          <path d="M0 36C12 36 20 40 20 54C20 66 13 73 7 75V104" stroke="#FFFFFF" stroke-width="3.2"/>
-          <path d="M0 71C3 73 5.5 74.5 7 75" stroke="#FFFFFF" stroke-width="3.2"/>
-          <!-- Πιρούνι -->
-          <path d="M44 54V69C44 73 46.5 75.5 49 76.5V104" stroke="#FFFFFF" stroke-width="3"/>
-          <path d="M49 54V76.5" stroke="#FFFFFF" stroke-width="3"/>
-          <path d="M54 54V69C54 73 51.5 75.5 49 76.5" stroke="#FFFFFF" stroke-width="3"/>
-          <!-- Μαχαίρι -->
-          <path d="M65 104V55C70 55 72 64 72 76C72 84 69 89 65 92" stroke="#FFFFFF" stroke-width="3"/>
-        </svg>
-        <div class="brand-text">
-          <span class="brand-title">ΤΟ ΣΤΕΚΙ</span>
-          <span class="brand-sub">• Μεζεδοπωλείο •</span>
-        </div>
+        <img src="stekilogo.jpg" alt="Το Στέκι Μεζεδοπωλείο" />
       </a>
 
       <!-- Μενού Υπολογιστή -->
@@ -586,6 +580,93 @@
   </main>
 
   <script>
+    // Δημιουργία PNG Favicon μέσω Canvas για καθολική συμβατότητα σε όλους τους browsers
+    (function generateFavicon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 64;
+        canvas.height = 64;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Μαύρο ορθογώνιο έμβλημα στο κέντρο του τετραγώνου
+        ctx.fillStyle = '#0A0A0A';
+        ctx.fillRect(8, 0, 48, 64);
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'butt';
+
+        // Καμπύλες πιάτου (πάνω δεξιά)
+        ctx.beginPath();
+        ctx.arc(48, 0, 26, Math.PI * 0.52, Math.PI);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(48, 4, 17, Math.PI * 0.52, Math.PI);
+        ctx.stroke();
+
+        // Ρευστή διαχωριστική γραμμή
+        ctx.beginPath();
+        ctx.moveTo(19, 0);
+        ctx.bezierCurveTo(19, 16, 27, 22, 27, 36);
+        ctx.bezierCurveTo(27, 48, 24, 56, 24, 64);
+        ctx.stroke();
+
+        // Ποτήρι (κάτω αριστερά)
+        ctx.beginPath();
+        ctx.moveTo(8, 22);
+        ctx.bezierCurveTo(16, 22, 20, 25, 20, 33);
+        ctx.bezierCurveTo(20, 41, 16, 45, 12, 46);
+        ctx.lineTo(12, 64);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(8, 44);
+        ctx.lineTo(12, 46);
+        ctx.stroke();
+
+        // Πιρούνι (κάτω μέση)
+        ctx.beginPath();
+        ctx.moveTo(35, 33);
+        ctx.lineTo(35, 42);
+        ctx.quadraticCurveTo(35, 46, 38, 47);
+        ctx.lineTo(38, 64);
+        ctx.moveTo(38, 33);
+        ctx.lineTo(38, 47);
+        ctx.moveTo(41, 33);
+        ctx.lineTo(41, 42);
+        ctx.quadraticCurveTo(41, 46, 38, 47);
+        ctx.stroke();
+
+        // Μαχαίρι (κάτω δεξιά)
+        ctx.beginPath();
+        ctx.moveTo(47, 64);
+        ctx.lineTo(47, 34);
+        ctx.bezierCurveTo(51, 34, 52, 40, 52, 47);
+        ctx.bezierCurveTo(52, 52, 50, 55, 47, 57);
+        ctx.stroke();
+
+        const faviconLink = document.getElementById('favicon');
+        if (faviconLink) {
+          faviconLink.href = canvas.toDataURL('image/png');
+        }
+      } catch (e) {
+        // Παραμένει το inline SVG favicon σε περίπτωση σφάλματος
+      }
+    })();
+
+    // Ομαλή απόκρυψη του Loading Screen
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      setTimeout(() => {
+        if (loader) {
+          loader.classList.add('is-hidden');
+        }
+        document.body.classList.remove('is-loading');
+      }, 750);
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
       const burgerBtn = document.getElementById('burgerBtn');
       const mobileMenu = document.getElementById('mobileMenu');
