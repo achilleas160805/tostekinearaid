@@ -22,7 +22,7 @@
       --fg: #0a0a0a;
       --border: #e6e6e6;
       --muted: #666666;
-      --nav-height: 98px;
+      --nav-height: 118px;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -139,7 +139,7 @@
     }
 
     .brand img {
-      height: 76px;
+      height: 102px;
       width: auto;
       display: block;
       mix-blend-mode: multiply;
@@ -370,6 +370,64 @@
       width: 100%;
     }
 
+    /* ==========================================================================
+       ΑΞΙΟΛΟΓΗΣΕΙΣ (EDITORIAL LAYOUT - ΧΩΡΙΣ ΣΥΝΟΛΙΚΗ ΒΑΘΜΟΛΟΓΙΑ / ΕΙΚΟΝΙΔΙΑ)
+       ========================================================================== */
+    .reviews-wrapper {
+      padding-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px 64px;
+    }
+
+    .review-entry {
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .review-quote {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--fg);
+      font-weight: 400;
+    }
+
+    .review-author {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .reviews-footer {
+      padding-top: 16px;
+    }
+
+    .reviews-live-link {
+      display: inline-block;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      padding: 12px 24px;
+      border: 1px solid var(--fg);
+      color: var(--fg);
+      transition: background-color 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo);
+    }
+
+    .reviews-live-link:hover {
+      background-color: var(--fg);
+      color: var(--bg);
+    }
+
     /* Στοιχεία Επικοινωνίας (Μόνο στην τελευταία ενότητα, χωρίς φόρμα) */
     .contact-details {
       padding-top: 52px;
@@ -424,7 +482,7 @@
        ========================================================================== */
     @media (max-width: 900px) {
       :root {
-        --nav-height: 84px;
+        --nav-height: 98px;
       }
 
       .header-inner {
@@ -436,7 +494,7 @@
       }
 
       .brand img {
-        height: 58px;
+        height: 78px;
       }
 
       .header-phone {
@@ -449,11 +507,16 @@
         align-items: center;
         justify-content: center;
       }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
     }
 
     @media (max-width: 420px) {
       .brand img {
-        height: 48px;
+        height: 64px;
       }
       .header-phone {
         font-size: 12px;
@@ -547,6 +610,35 @@
       <div class="section-header reveal">
         <h2 class="section-title">Αξιολογήσεις</h2>
       </div>
+
+      <div class="reviews-wrapper">
+        <div class="reviews-grid">
+          <article class="review-entry reveal">
+            <p class="review-quote">«Εξαιρετικό μαγαζί στην περιοχή. Αξίζει να το επισκεφτείτε — φοβερή ποιότητα κρεάτων, υπέροχο ψήσιμο, ασυναγώνιστες τιμές και πολύ ευγενικό προσωπικό. Με κλειστά μάτια αξίζει να επισκεφτείτε το διαμαντάκι της περιοχής.»</p>
+            <span class="review-author">Κριτική Google</span>
+          </article>
+
+          <article class="review-entry reveal">
+            <p class="review-quote">«Καθαρό μαγαζί. Νόστιμα φαγητά, δοκιμάσαμε κρεατικά, κολοκυθοκεφτέδες και μπουγιουρντί, και τίμιες μερίδες. Η εξυπηρέτηση μια χαρά με χαμόγελο χωρίς καθυστερήσεις.»</p>
+            <span class="review-author">Aggeliki Karabinaki</span>
+          </article>
+
+          <article class="review-entry reveal">
+            <p class="review-quote">«Πήγαμε τυχαία και ενθουσιαστήκαμε. Δοκιμάσαμε ψάρια και ήταν όλα ολόφρεσκα και πεντανόστιμα. Οι τιμές καταπληκτικές και η εξυπηρέτηση άριστη. Το συνιστώ ανεπιφύλακτα για ψαρομεζέδες και κρεατικά.»</p>
+            <span class="review-author">Maria Moirasgenti</span>
+          </article>
+
+          <article class="review-entry reveal">
+            <p class="review-quote">«Το επισκεφθήκαμε μεσημέρι για φαγητό. Σαν χώρος απλός, αυθεντικό μεζεδοπωλείο. Εξυπηρέτηση γρήγορη όπως και γρήγορο σερβίρισμα. Το φαγητό ό,τι παραγγείλαμε πολύ καλό. Θα ξανάρθουμε.»</p>
+            <span class="review-author">Νίκος Χαλβατζής</span>
+          </article>
+        </div>
+
+        <div class="reviews-footer reveal">
+          <a href="https://www.google.com/maps/place/%CE%A4%CE%BF+%CE%A3%CF%84%CE%AD%CE%BA%CE%B9/@40.5222139,23.0538346,17z/data=!3m1!5s0x14a841b3cee61c13:0x62a00b48276886f6!4m17!1m10!3m9!1s0x14a841beb5cbe94f:0x318e84b0c250a81!2zzqTOvyDOo8-Ezq3Ous65!8m2!3d40.5222139!4d23.0538346!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11kc_r8bdq!3m5!1s0x14a841beb5cbe94f:0x318e84b0c250a81!8m2!3d40.5222139!4d23.0538346!16s%2Fg%2F11kc_r8bdq?entry=ttu" target="_blank" rel="noopener noreferrer" class="reviews-live-link">Δείτε όλες τις αξιολογήσεις ζωντανά στο Google Maps</a>
+        </div>
+      </div>
+
       <div class="section-canvas"></div>
     </section>
 
