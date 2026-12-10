@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Το Στέκι — Μεζεδοπωλείο</title>
+
+  <!-- Fallback γραμματοσειρά σε περίπτωση που δεν είναι εγκατεστημένη τοπικά η xmind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --bg: #ffffff;
+      --fg: #0a0a0a;
+      --border: #e6e6e6;
+      --muted: #666666;
+      --nav-height: 88px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'xmind', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      transition: height 0.4s var(--ease-out-expo);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    /* Brand Lockup (Αρχιτεκτονική αποτύπωση του λογοτύπου χωρίς εξωτερικό broken link) */
+    .brand {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      transition: opacity 0.3s ease;
+    }
+
+    .brand:hover {
+      opacity: 0.7;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--fg);
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--fg);
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    /* Desktop Menu */
+    .desktop-nav {
+      display: flex;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      padding: 6px 0;
+      color: var(--fg);
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--fg);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* Right Side: Phone (1st & only header instance) & Burger */
+    .header-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .header-phone {
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      padding: 9px 18px;
+      border: 1px solid var(--fg);
+      border-radius: 0;
+      transition: background-color 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo);
+    }
+
+    .header-phone:hover {
+      background-color: var(--fg);
+      color: var(--bg);
+    }
+
+    /* Custom 3-Line Burger Button (CSS-only) */
+    .burger-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 1100;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .burger-lines {
+      position: relative;
+      width: 26px;
+      height: 16px;
+      margin: 0 auto;
+    }
+
+    .burger-lines span {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--fg);
+      transition: transform 0.45s var(--ease-out-expo), opacity 0.25s ease, top 0.45s var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .burger-lines span:nth-child(1) {
+      top: 0;
+    }
+
+    .burger-lines span:nth-child(2) {
+      top: 7px;
+    }
+
+    .burger-lines span:nth-child(3) {
+      top: 14px;
+    }
+
+    /* Burger Active State (Morphs smoothly into X) */
+    .burger-btn.is-active .burger-lines span:nth-child(1) {
+      top: 7px;
+      transform: rotate(45deg);
+    }
+
+    .burger-btn.is-active .burger-lines span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+
+    .burger-btn.is-active .burger-lines span:nth-child(3) {
+      top: 7px;
+      transform: rotate(-45deg);
+    }
+
+    /* ==========================================================================
+       MOBILE FULL-SCREEN DRAWER
+       ========================================================================== */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 clamp(28px, 8vw, 48px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: opacity 0.45s var(--ease-out-expo),
+                  transform 0.45s var(--ease-out-expo),
+                  visibility 0.45s;
+      will-change: transform, opacity;
+    }
+
+    .mobile-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .mobile-nav-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+
+    .mobile-menu.is-open .mobile-nav-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-menu.is-open .mobile-nav-item:nth-child(1) { transition-delay: 0.08s; }
+    .mobile-menu.is-open .mobile-nav-item:nth-child(2) { transition-delay: 0.14s; }
+    .mobile-menu.is-open .mobile-nav-item:nth-child(3) { transition-delay: 0.20s; }
+    .mobile-menu.is-open .mobile-nav-item:nth-child(4) { transition-delay: 0.26s; }
+
+    .mobile-nav-link {
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      display: inline-block;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .mobile-nav-link:active,
+    .mobile-nav-link.active {
+      border-bottom-color: var(--fg);
+    }
+
+    /* ==========================================================================
+       MAIN SECTIONS (UNNUMBERED & EMPTY CANVASES)
+       ========================================================================== */
+    main {
+      padding-top: var(--nav-height);
+    }
+
+    .page-section {
+      min-height: calc(100vh - var(--nav-height));
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: clamp(56px, 8vw, 110px) clamp(20px, 4vw, 48px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      scroll-margin-top: var(--nav-height);
+    }
+
+    .page-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--fg);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+
+    .section-canvas {
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Στοιχεία Επικοινωνίας (Μόνο στην τελευταία ενότητα, χωρίς φόρμα) */
+    .contact-details {
+      padding-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 44px;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .contact-value {
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      color: var(--fg);
+    }
+
+    .contact-value a {
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-value a:hover {
+      border-bottom-color: var(--fg);
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (< 900px)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      :root {
+        --nav-height: 76px;
+      }
+
+      .header-inner {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .desktop-nav {
+        display: none;
+      }
+
+      .brand-emblem {
+        width: 28px;
+        height: 36px;
+      }
+
+      .brand-title {
+        font-size: 19px;
+      }
+
+      .brand-sub {
+        font-size: 9px;
+      }
+
+      .header-phone {
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+
+      .burger-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand {
+        gap: 10px;
+      }
+      .brand-title {
+        font-size: 17px;
+        letter-spacing: 0.1em;
+      }
+      .header-phone {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .header-right {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Λογότυπο (Αρχιτεκτονική γεωμετρική απόδοση του σήματος) -->
+      <a href="#taytotita" class="brand" aria-label="Το Στέκι Αρχική">
+        <svg class="brand-emblem" viewBox="0 0 80 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="80" height="104" fill="#0A0A0A"/>
+          <!-- Καμπύλη πιάτου -->
+          <path d="M24 0C24 23 43 42 66 42C71 42 75.5 41 80 39.2" stroke="#FFFFFF" stroke-width="3.2"/>
+          <path d="M38 6C38 20.5 49.5 32 64 32C70.5 32 76.2 29.5 80 25.5" stroke="#FFFFFF" stroke-width="3.2"/>
+          <!-- Διαχωριστική ρευστή γραμμή -->
+          <path d="M18 0C18 24 31 35 31 58C31 76 26 90 26 104" stroke="#FFFFFF" stroke-width="3.2"/>
+          <!-- Ποτήρι -->
+          <path d="M0 36C12 36 20 40 20 54C20 66 13 73 7 75V104" stroke="#FFFFFF" stroke-width="3.2"/>
+          <path d="M0 71C3 73 5.5 74.5 7 75" stroke="#FFFFFF" stroke-width="3.2"/>
+          <!-- Πιρούνι -->
+          <path d="M44 54V69C44 73 46.5 75.5 49 76.5V104" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M49 54V76.5" stroke="#FFFFFF" stroke-width="3"/>
+          <path d="M54 54V69C54 73 51.5 75.5 49 76.5" stroke="#FFFFFF" stroke-width="3"/>
+          <!-- Μαχαίρι -->
+          <path d="M65 104V55C70 55 72 64 72 76C72 84 69 89 65 92" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">ΤΟ ΣΤΕΚΙ</span>
+          <span class="brand-sub">• Μεζεδοπωλείο •</span>
+        </div>
+      </a>
+
+      <!-- Μενού Υπολογιστή -->
+      <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
+        <a href="#taytotita" class="nav-link active">Ταυτότητα</a>
+        <a href="#katalogos" class="nav-link">Κατάλογος</a>
+        <a href="#axiologiseis" class="nav-link">Αξιολογήσεις</a>
+        <a href="#epikoinonia" class="nav-link">Επικοινωνία</a>
+      </nav>
+
+      <!-- Δεξιά: Τηλέφωνο (1η εμφάνιση) & Burger Menu -->
+      <div class="header-right">
+        <a href="tel:+302310000000" class="header-phone">2310 000 000</a>
+
+        <button class="burger-btn" id="burgerBtn" aria-label="Άνοιγμα μενού" aria-expanded="false">
+          <div class="burger-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MOBILE BURGER OVERLAY ================= -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul class="mobile-nav-list">
+      <li class="mobile-nav-item">
+        <a href="#taytotita" class="mobile-nav-link">Ταυτότητα</a>
+      </li>
+      <li class="mobile-nav-item">
+        <a href="#katalogos" class="mobile-nav-link">Κατάλογος</a>
+      </li>
+      <li class="mobile-nav-item">
+        <a href="#axiologiseis" class="mobile-nav-link">Αξιολογήσεις</a>
+      </li>
+      <li class="mobile-nav-item">
+        <a href="#epikoinonia" class="mobile-nav-link">Επικοινωνία</a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main>
+
+    <!-- ΤΑΥΤΟΤΗΤΑ -->
+    <section id="taytotita" class="page-section">
+      <div class="section-header reveal">
+        <h1 class="section-title">Ταυτότητα</h1>
+      </div>
+      <div class="section-canvas"></div>
+    </section>
+
+    <!-- ΚΑΤΑΛΟΓΟΣ -->
+    <section id="katalogos" class="page-section">
+      <div class="section-header reveal">
+        <h2 class="section-title">Κατάλογος</h2>
+      </div>
+      <div class="section-canvas"></div>
+    </section>
+
+    <!-- ΑΞΙΟΛΟΓΗΣΕΙΣ -->
+    <section id="axiologiseis" class="page-section">
+      <div class="section-header reveal">
+        <h2 class="section-title">Αξιολογήσεις</h2>
+      </div>
+      <div class="section-canvas"></div>
+    </section>
+
+    <!-- ΕΠΙΚΟΙΝΩΝΙΑ -->
+    <section id="epikoinonia" class="page-section">
+      <div class="section-header reveal">
+        <h2 class="section-title">Επικοινωνία</h2>
+      </div>
+
+      <!-- Στοιχεία επικοινωνίας (χωρίς φόρμα, 2η εμφάνιση τηλεφώνου) -->
+      <div class="contact-details reveal">
+        <div class="contact-block">
+          <span class="contact-label">Τηλέφωνο</span>
+          <span class="contact-value"><a href="tel:+302310000000">2310 000 000</a></span>
+        </div>
+
+        <div class="contact-block">
+          <span class="contact-label">Διεύθυνση</span>
+          <span class="contact-value">—</span>
+        </div>
+
+        <div class="contact-block">
+          <span class="contact-label">Ωράριο</span>
+          <span class="contact-value">—</span>
+        </div>
+      </div>
+
+      <div class="section-canvas"></div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      const desktopLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('.page-section');
+
+      // Άνοιγμα / Κλείσιμο Mobile Burger Menu
+      function toggleMenu(forceState) {
+        const isOpen = typeof forceState === 'boolean'
+          ? forceState
+          : !mobileMenu.classList.contains('is-open');
+
+        burgerBtn.classList.toggle('is-active', isOpen);
+        mobileMenu.classList.toggle('is-open', isOpen);
+        document.body.classList.toggle('menu-open', isOpen);
+        burgerBtn.setAttribute('aria-expanded', isOpen);
+        mobileMenu.setAttribute('aria-hidden', !isOpen);
+      }
+
+      burgerBtn.addEventListener('click', () => toggleMenu());
+
+      // Κλείσιμο του mobile menu όταν επιλεγεί σελίδα
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          toggleMenu(false);
+        });
+      });
+
+      // Κλείσιμο με πλήκτρο Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+          toggleMenu(false);
+        }
+      });
+
+      // Smooth Reveal κατά το scroll (60fps IntersectionObserver)
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
+      });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      // Scroll Spy για ενημέρωση του ενεργού συνδέσμου πλοήγησης
+      const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+
+            desktopLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+
+            mobileLinks.forEach(link => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, {
+        rootMargin: '-40% 0px -50% 0px'
+      });
+
+      sections.forEach(sec => sectionObserver.observe(sec));
+    });
+  </script>
+</body>
+</html>
