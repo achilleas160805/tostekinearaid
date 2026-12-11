@@ -5,13 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Το Στέκι — Μεζεδοπωλείο</title>
 
-  <!-- Custom Favicon: Το μαύρο έμβλημα του λογοτύπου αντί της προεπιλεγμένης γκρι υδρογείου -->
-  <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104'%3E%3Crect x='12' y='0' width='80' height='104' fill='%230A0A0A'/%3E%3Cpath d='M36 0C36 23 55 42 78 42C83 42 87.5 41 92 39.2' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M50 6C50 20.5 61.5 32 76 32C82.5 32 88.2 29.5 92 25.5' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M30 0C30 24 43 35 43 58C43 76 38 90 38 104' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M12 36C24 36 32 40 32 54C32 66 25 73 19 75V104' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M12 71C15 73 17.5 74.5 19 75' stroke='%23FFFFFF' stroke-width='3.4' fill='none'/%3E%3Cpath d='M56 54V69C56 73 58.5 75.5 61 76.5V104' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3Cpath d='M61 54V76.5' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3Cpath d='M66 54V69C66 73 63.5 75.5 61 76.5' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3Cpath d='M77 104V55C82 55 84 64 84 76C84 84 81 89 77 92' stroke='%23FFFFFF' stroke-width='3.2' fill='none'/%3E%3C/svg%3E" />
+  <!-- Favicon Link (θα αντικατασταθεί δυναμικά από το HTML5 Canvas 64x64 script) -->
+  <link id="favicon" rel="icon" type="image/png" href="" />
 
-  <!-- Fallback γραμματοσειρά σε περίπτωση που δεν είναι εγκατεστημένη τοπικά η xmind -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Δυναμική σχεδίαση του μαύρου σήματος του Στεκιού σε HTML5 Canvas 64x64 -->
+  <script>
+    (function () {
+      try {
+        var canvas = document.createElement('canvas');
+        canvas.width = 64;
+        canvas.height = 64;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        // Μαύρο ορθογώνιο φόντο εμβλήματος
+        ctx.fillStyle = '#0a0a0a';
+        ctx.fillRect(8, 0, 48, 64);
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'butt';
+
+        // Πιάτο (πάνω δεξιά)
+        ctx.beginPath();
+        ctx.arc(48, 0, 26, Math.PI * 0.52, Math.PI);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(48, 4, 17, Math.PI * 0.52, Math.PI);
+        ctx.stroke();
+
+        // Διαχωριστική ρευστή γραμμή
+        ctx.beginPath();
+        ctx.moveTo(19, 0);
+        ctx.bezierCurveTo(19, 16, 27, 22, 27, 36);
+        ctx.bezierCurveTo(27, 48, 24, 56, 24, 64);
+        ctx.stroke();
+
+        // Ποτήρι (κάτω αριστερά)
+        ctx.beginPath();
+        ctx.moveTo(8, 22);
+        ctx.bezierCurveTo(16, 22, 20, 25, 20, 33);
+        ctx.bezierCurveTo(20, 41, 16, 45, 12, 46);
+        ctx.lineTo(12, 64);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(8, 44);
+        ctx.lineTo(12, 46);
+        ctx.stroke();
+
+        // Πιρούνι (κάτω κέντρο)
+        ctx.beginPath();
+        ctx.moveTo(35, 33);
+        ctx.lineTo(35, 42);
+        ctx.quadraticCurveTo(35, 46, 38, 47);
+        ctx.lineTo(38, 64);
+        ctx.moveTo(38, 33);
+        ctx.lineTo(38, 47);
+        ctx.moveTo(41, 33);
+        ctx.lineTo(41, 42);
+        ctx.quadraticCurveTo(41, 46, 38, 47);
+        ctx.stroke();
+
+        // Μαχαίρι (κάτω δεξιά)
+        ctx.beginPath();
+        ctx.moveTo(47, 64);
+        ctx.lineTo(47, 34);
+        ctx.bezierCurveTo(51, 34, 52, 40, 52, 47);
+        ctx.bezierCurveTo(52, 52, 50, 55, 47, 57);
+        ctx.stroke();
+
+        var link = document.getElementById('favicon');
+        if (link) {
+          link.href = canvas.toDataURL('image/png');
+        }
+      } catch (err) {
+        // Ασφαλής διαχείριση
+      }
+    })();
+  </script>
+
+  <!-- Fallback γραμματοσειρά Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
@@ -22,7 +100,7 @@
       --fg: #0a0a0a;
       --border: #e6e6e6;
       --muted: #666666;
-      --nav-height: 118px;
+      --nav-height: 112px;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -59,7 +137,7 @@
     }
 
     /* ==========================================================================
-       INITIAL LOADING SCREEN (MINIMAL PRELOADER)
+       INITIAL LOADING SCREEN
        ========================================================================== */
     .loader-overlay {
       position: fixed;
@@ -82,17 +160,17 @@
     }
 
     .loader-logo {
-      width: clamp(180px, 28vw, 290px);
+      width: clamp(190px, 28vw, 300px);
       height: auto;
       display: block;
       mix-blend-mode: multiply;
       opacity: 0;
       transform: scale(0.97);
-      animation: loaderReveal 0.85s var(--ease-out-expo) forwards;
+      animation: loaderFadeIn 0.85s var(--ease-out-expo) forwards;
       will-change: opacity, transform;
     }
 
-    @keyframes loaderReveal {
+    @keyframes loaderFadeIn {
       to {
         opacity: 1;
         transform: scale(1);
@@ -100,20 +178,19 @@
     }
 
     /* ==========================================================================
-       HEADER & NAVIGATION
+       HEADER / STICKY NAVIGATION
        ========================================================================== */
     .site-header {
-      position: fixed;
+      position: sticky;
       top: 0;
       left: 0;
       width: 100%;
       height: var(--nav-height);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       z-index: 1000;
-      transition: height 0.4s var(--ease-out-expo);
     }
 
     .header-inner {
@@ -126,7 +203,6 @@
       align-items: center;
     }
 
-    /* Brand Logo Image (stekilogo.jpg) */
     .brand {
       justify-self: start;
       display: inline-flex;
@@ -135,7 +211,7 @@
     }
 
     .brand:hover {
-      opacity: 0.72;
+      opacity: 0.75;
     }
 
     .brand img {
@@ -145,11 +221,10 @@
       mix-blend-mode: multiply;
     }
 
-    /* Desktop Menu */
     .desktop-nav {
       display: flex;
-      gap: 42px;
       align-items: center;
+      gap: 40px;
     }
 
     .nav-link {
@@ -181,7 +256,6 @@
       transform-origin: left;
     }
 
-    /* Right Side: Phone (1st & only header instance) & Burger */
     .header-right {
       justify-self: end;
       display: flex;
@@ -194,7 +268,6 @@
       letter-spacing: 0.06em;
       padding: 9px 18px;
       border: 1px solid var(--fg);
-      border-radius: 0;
       transition: background-color 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo);
     }
 
@@ -203,7 +276,7 @@
       color: var(--bg);
     }
 
-    /* Custom 3-Line Burger Button (CSS-only) */
+    /* 3-Line CSS Burger Button */
     .burger-btn {
       display: none;
       width: 40px;
@@ -234,19 +307,10 @@
       will-change: transform, opacity;
     }
 
-    .burger-lines span:nth-child(1) {
-      top: 0;
-    }
+    .burger-lines span:nth-child(1) { top: 0; }
+    .burger-lines span:nth-child(2) { top: 7px; }
+    .burger-lines span:nth-child(3) { top: 14px; }
 
-    .burger-lines span:nth-child(2) {
-      top: 7px;
-    }
-
-    .burger-lines span:nth-child(3) {
-      top: 14px;
-    }
-
-    /* Burger Active State (Morphs smoothly into X) */
     .burger-btn.is-active .burger-lines span:nth-child(1) {
       top: 7px;
       transform: rotate(45deg);
@@ -262,9 +326,7 @@
       transform: rotate(-45deg);
     }
 
-    /* ==========================================================================
-       MOBILE FULL-SCREEN DRAWER
-       ========================================================================== */
+    /* Full-Screen Mobile Drawer */
     .mobile-menu {
       position: fixed;
       inset: 0;
@@ -300,7 +362,6 @@
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
-      will-change: transform, opacity;
     }
 
     .mobile-menu.is-open .mobile-nav-item {
@@ -308,10 +369,10 @@
       transform: translateY(0);
     }
 
-    .mobile-menu.is-open .mobile-nav-item:nth-child(1) { transition-delay: 0.08s; }
-    .mobile-menu.is-open .mobile-nav-item:nth-child(2) { transition-delay: 0.14s; }
-    .mobile-menu.is-open .mobile-nav-item:nth-child(3) { transition-delay: 0.20s; }
-    .mobile-menu.is-open .mobile-nav-item:nth-child(4) { transition-delay: 0.26s; }
+    .mobile-menu.is-open .mobile-nav-item:nth-child(1) { transition-delay: 0.06s; }
+    .mobile-menu.is-open .mobile-nav-item:nth-child(2) { transition-delay: 0.12s; }
+    .mobile-menu.is-open .mobile-nav-item:nth-child(3) { transition-delay: 0.18s; }
+    .mobile-menu.is-open .mobile-nav-item:nth-child(4) { transition-delay: 0.24s; }
 
     .mobile-nav-link {
       font-size: 32px;
@@ -329,19 +390,15 @@
     }
 
     /* ==========================================================================
-       HERO SECTION (ΑΡΧΙΚΗ ΜΕ stekir1.jpg)
+       1. HERO SECTION (#archiki)
        ========================================================================== */
-    main {
-      padding-top: var(--nav-height);
-    }
-
     .hero-section {
       width: 100%;
       height: calc(100vh - var(--nav-height));
       min-height: 440px;
       position: relative;
       overflow: hidden;
-      background-color: var(--bg);
+      background-color: var(--fg);
       border-bottom: 1px solid var(--border);
       scroll-margin-top: var(--nav-height);
     }
@@ -366,7 +423,12 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.04) 100%);
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.22) 45%,
+        rgba(0, 0, 0, 0.05) 100%
+      );
       pointer-events: none;
       z-index: 1;
     }
@@ -381,34 +443,48 @@
       justify-content: center;
       text-align: center;
       z-index: 2;
-      color: #ffffff;
       pointer-events: none;
     }
 
     .hero-subtitle {
-      font-size: clamp(14px, 1.5vw, 19px);
+      font-size: clamp(15px, 1.6vw, 20px);
       font-weight: 300;
-      letter-spacing: 0.04em;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-      max-width: 680px;
+      letter-spacing: 0.05em;
+      line-height: 1.55;
+      color: #ffffff;
+      max-width: 720px;
       margin: 0 auto;
-      min-height: 1.5em;
+      min-height: 1.55em;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 1px;
+      height: 1.1em;
+      background-color: #ffffff;
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: cursorBlink 0.9s steps(1) infinite;
+    }
+
+    .type-cursor.is-done {
+      opacity: 0;
+      animation: none;
+      transition: opacity 0.4s ease;
+    }
+
+    @keyframes cursorBlink {
+      50% { opacity: 0; }
     }
 
     /* ==========================================================================
-       MAIN SECTIONS (UNNUMBERED & EMPTY CANVASES)
+       SHARED SECTION LAYOUT (SYMMETRICAL SPACING)
        ========================================================================== */
     .page-section {
-      min-height: calc(100vh - var(--nav-height));
       max-width: 1360px;
       margin: 0 auto;
-      padding: clamp(56px, 8vw, 110px) clamp(20px, 4vw, 48px);
+      padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       scroll-margin-top: var(--nav-height);
     }
 
@@ -417,34 +493,34 @@
     }
 
     .section-header {
-      padding-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px solid var(--fg);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      margin-bottom: clamp(40px, 5vw, 60px);
     }
 
     .section-title {
-      font-size: clamp(28px, 4vw, 46px);
+      font-size: clamp(28px, 3.8vw, 44px);
       font-weight: 400;
       letter-spacing: 0.03em;
     }
 
-    .section-canvas {
-      flex: 1;
-      width: 100%;
-    }
-
-    .identity-content {
-      padding-top: 48px;
-      max-width: 780px;
+    /* ==========================================================================
+       2. ΤΑΥΤΟΤΗΤΑ (#taytotita) — 50% / 50% SYMMETRICAL GRID + SLIDESHOW
+       ========================================================================== */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 64px);
     }
 
     .identity-text {
-      font-size: clamp(18px, 2vw, 22px);
+      font-size: clamp(17px, 1.45vw, 20px);
       font-weight: 400;
-      line-height: 1.85;
+      line-height: 1.9;
       color: var(--fg);
+      text-align: justify;
+      hyphens: auto;
       letter-spacing: 0.01em;
     }
 
@@ -452,11 +528,211 @@
       font-weight: 600;
     }
 
+    /* Editorial Slideshow */
+    .slideshow-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slideshow-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--border);
+      background-color: #fafafa;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .slide-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-item.is-active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+    }
+
+    .slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Καθαρή υποδοχή αν η εικόνα δεν έχει ανέβει ακόμη */
+    .slide-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background-color: #fafafa;
+      color: var(--muted);
+    }
+
+    .slide-item.is-empty .slide-placeholder {
+      display: flex;
+    }
+
+    .slide-placeholder-mark {
+      width: 28px;
+      height: 1px;
+      background-color: var(--fg);
+    }
+
+    .slide-placeholder-label {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .slideshow-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .slide-indicators {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slide-dot {
+      width: 26px;
+      height: 1.5px;
+      background-color: var(--border);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.35s ease, width 0.35s var(--ease-out-expo);
+    }
+
+    .slide-dot.is-active {
+      background-color: var(--fg);
+      width: 40px;
+    }
+
+    .slide-nav-buttons {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .slide-nav-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg);
+      cursor: pointer;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease, opacity 0.3s ease;
+    }
+
+    .slide-nav-btn:hover {
+      border-bottom-color: var(--fg);
+    }
+
     /* ==========================================================================
-       ΑΞΙΟΛΟΓΗΣΕΙΣ (EDITORIAL LAYOUT - ΧΩΡΙΣ ΣΥΝΟΛΙΚΗ ΒΑΘΜΟΛΟΓΙΑ / ΕΙΚΟΝΙΔΙΑ)
+       3. ΚΑΤΑΛΟΓΟΣ (#katalogos) — MONOCHROME COMING SOON BADGE
+       ========================================================================== */
+    .catalog-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(32px, 5vw, 56px) 0;
+    }
+
+    .coming-soon-badge {
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid var(--fg);
+      padding: clamp(36px, 5vw, 54px) clamp(24px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+      background-color: var(--bg);
+    }
+
+    .badge-emblem {
+      width: 42px;
+      height: 54px;
+      background-color: var(--fg);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-emblem::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14px;
+      width: 1px;
+      height: 100%;
+      background-color: var(--bg);
+    }
+
+    .badge-emblem::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      right: 0;
+      width: 18px;
+      height: 1px;
+      background-color: var(--bg);
+    }
+
+    .badge-kicker {
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .badge-divider {
+      width: 36px;
+      height: 1px;
+      background-color: var(--fg);
+    }
+
+    .badge-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg);
+    }
+
+    /* ==========================================================================
+       4. ΑΞΙΟΛΟΓΗΣΕΙΣ (#axiologiseis)
        ========================================================================== */
     .reviews-wrapper {
-      padding-top: 48px;
       display: flex;
       flex-direction: column;
       gap: 48px;
@@ -465,7 +741,7 @@
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 48px 64px;
+      gap: 44px 64px;
     }
 
     .review-entry {
@@ -479,7 +755,7 @@
 
     .review-quote {
       font-size: 16px;
-      line-height: 1.75;
+      line-height: 1.8;
       color: var(--fg);
       font-weight: 400;
     }
@@ -491,15 +767,11 @@
       color: var(--muted);
     }
 
-    .reviews-footer {
-      padding-top: 16px;
-    }
-
     .reviews-live-link {
       display: inline-block;
       font-size: 14px;
       letter-spacing: 0.05em;
-      padding: 12px 24px;
+      padding: 13px 26px;
       border: 1px solid var(--fg);
       color: var(--fg);
       transition: background-color 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo);
@@ -510,12 +782,13 @@
       color: var(--bg);
     }
 
-    /* Στοιχεία Επικοινωνίας (Μόνο στην τελευταία ενότητα, χωρίς φόρμα) */
+    /* ==========================================================================
+       5. ΕΠΙΚΟΙΝΩΝΙΑ (#epikoinonia)
+       ========================================================================== */
     .contact-details {
-      padding-top: 52px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 44px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
     }
 
     .contact-block {
@@ -532,7 +805,7 @@
     }
 
     .contact-value {
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: 0.02em;
       color: var(--fg);
     }
@@ -546,18 +819,16 @@
       border-bottom-color: var(--fg);
     }
 
-    /* Συμμετρικός Διαδραστικός Χάρτης */
     .contact-map-wrapper {
       margin-top: 48px;
       width: 100%;
       border: 1px solid var(--fg);
-      position: relative;
       background-color: var(--bg);
     }
 
     .contact-map-frame {
       width: 100%;
-      height: 360px;
+      height: 380px;
       border: 0;
       display: block;
       filter: grayscale(100%) contrast(1.06);
@@ -591,8 +862,8 @@
     /* Smooth Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+      transform: translateY(18px);
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
       will-change: opacity, transform;
     }
 
@@ -602,11 +873,11 @@
     }
 
     /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (< 900px)
+       RESPONSIVE (< 900px)
        ========================================================================== */
     @media (max-width: 900px) {
       :root {
-        --nav-height: 98px;
+        --nav-height: 88px;
       }
 
       .header-inner {
@@ -618,7 +889,7 @@
       }
 
       .brand img {
-        height: 78px;
+        height: 74px;
       }
 
       .header-phone {
@@ -632,20 +903,36 @@
         justify-content: center;
       }
 
+      .identity-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
       .reviews-grid {
         grid-template-columns: 1fr;
         gap: 36px;
+      }
+
+      .contact-details {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .contact-map-frame {
+        height: 300px;
       }
     }
 
     @media (max-width: 420px) {
       .brand img {
-        height: 64px;
+        height: 62px;
       }
+
       .header-phone {
         font-size: 12px;
         padding: 6px 10px;
       }
+
       .header-right {
         gap: 10px;
       }
@@ -659,16 +946,14 @@
     <img src="stekilogo.jpg" alt="Το Στέκι Μεζεδοπωλείο" class="loader-logo" />
   </div>
 
-  <!-- ================= HEADER ================= -->
+  <!-- ================= STICKY HEADER ================= -->
   <header class="site-header">
     <div class="header-inner">
 
-      <!-- Λογότυπο (stekilogo.jpg) -->
       <a href="#archiki" class="brand" aria-label="Το Στέκι Αρχική">
         <img src="stekilogo.jpg" alt="Το Στέκι Μεζεδοπωλείο" />
       </a>
 
-      <!-- Μενού Υπολογιστή -->
       <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
         <a href="#taytotita" class="nav-link">Ταυτότητα</a>
         <a href="#katalogos" class="nav-link">Κατάλογος</a>
@@ -676,7 +961,6 @@
         <a href="#epikoinonia" class="nav-link">Επικοινωνία</a>
       </nav>
 
-      <!-- Δεξιά: Τηλέφωνο (1η εμφάνιση) & Burger Menu -->
       <div class="header-right">
         <a href="tel:+302310467659" class="header-phone">2310 467 659</a>
 
@@ -692,7 +976,7 @@
     </div>
   </header>
 
-  <!-- ================= MOBILE BURGER OVERLAY ================= -->
+  <!-- ================= MOBILE FULL-SCREEN MENU ================= -->
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <ul class="mobile-nav-list">
       <li class="mobile-nav-item">
@@ -713,7 +997,7 @@
   <!-- ================= MAIN CONTENT ================= -->
   <main>
 
-    <!-- ΑΡΧΙΚΗ HERO ΦΩΤΟ (stekir1.jpg) -->
+    <!-- 1. ΑΡΧΙΚΗ HERO (#archiki) -->
     <section id="archiki" class="hero-section" aria-label="Αρχική">
       <img src="stekir1.jpg" alt="Το Στέκι Μεζεδοπωλείο" class="hero-image" />
       <div class="hero-caption">
@@ -721,26 +1005,88 @@
       </div>
     </section>
 
-    <!-- ΤΑΥΤΟΤΗΤΑ -->
+    <!-- 2. ΤΑΥΤΟΤΗΤΑ (#taytotita) -->
     <section id="taytotita" class="page-section">
       <div class="section-header reveal">
         <h1 class="section-title">Ταυτότητα</h1>
       </div>
-      <div class="identity-content reveal">
-        <p class="identity-text">Κοντά σας πάνω από μία δεκαετία (από το 2015). Βασικό μας μέλημα η άρτια εξυπηρέτησή σας σε συνδυασμό με ένα ισχυρό γευστικό αποτέλεσμα που αρχίζει βεβαίως από ποιοτικές πρώτες ύλες. Στο <strong>ΣΤΕΚΙ</strong> μπορείτε να απολαύσετε τόσο θαλασσινά όσο και κρεατικά, μαζί με μια πλούσια ποικιλία συνοδευτικών και ποτών.</p>
+
+      <div class="identity-grid">
+        <!-- Αριστερή στήλη (50%): Κείμενο με πλήρη οριζόντια στοίχιση -->
+        <div class="reveal">
+          <p class="identity-text">Κοντά σας πάνω από μία δεκαετία (από το 2015). Βασικό μας μέλημα η άρτια εξυπηρέτηση σας σε συνδυασμό με ένα ισχυρό γευστικό αποτέλεσμα που αρχίζει βεβαίως από ποιοτικές πρώτες ύλες. Στο <strong>ΣΤΕΚΙ</strong> μπορείτε να απολαύσετε τόσο θαλασσινά όσο και κρεατικά, μαζί με μια πλούσια ποικιλία συνοδευτικών και ποτών.</p>
+        </div>
+
+        <!-- Δεξιά στήλη (50%, από κάτω στο κινητό): Editorial Slideshow -->
+        <div class="slideshow-wrapper reveal" id="identitySlideshow" tabindex="0" aria-label="Φωτογραφίες χώρου">
+          <div class="slideshow-viewport" id="slideshowViewport">
+            <div class="slide-item is-active" data-index="0">
+              <img src="taytotita1.jpg" alt="Το Στέκι 1" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
+              <div class="slide-placeholder">
+                <span class="slide-placeholder-mark"></span>
+                <span class="slide-placeholder-label">Φωτογραφία 01</span>
+              </div>
+            </div>
+
+            <div class="slide-item" data-index="1">
+              <img src="taytotita2.jpg" alt="Το Στέκι 2" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
+              <div class="slide-placeholder">
+                <span class="slide-placeholder-mark"></span>
+                <span class="slide-placeholder-label">Φωτογραφία 02</span>
+              </div>
+            </div>
+
+            <div class="slide-item" data-index="2">
+              <img src="taytotita3.jpg" alt="Το Στέκι 3" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
+              <div class="slide-placeholder">
+                <span class="slide-placeholder-mark"></span>
+                <span class="slide-placeholder-label">Φωτογραφία 03</span>
+              </div>
+            </div>
+
+            <div class="slide-item" data-index="3">
+              <img src="taytotita4.jpg" alt="Το Στέκι 4" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
+              <div class="slide-placeholder">
+                <span class="slide-placeholder-mark"></span>
+                <span class="slide-placeholder-label">Φωτογραφία 04</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="slideshow-controls">
+            <div class="slide-indicators" id="slideIndicators">
+              <button type="button" class="slide-dot is-active" data-slide="0" aria-label="Φωτογραφία 1"></button>
+              <button type="button" class="slide-dot" data-slide="1" aria-label="Φωτογραφία 2"></button>
+              <button type="button" class="slide-dot" data-slide="2" aria-label="Φωτογραφία 3"></button>
+              <button type="button" class="slide-dot" data-slide="3" aria-label="Φωτογραφία 4"></button>
+            </div>
+
+            <div class="slide-nav-buttons">
+              <button type="button" class="slide-nav-btn" id="prevSlideBtn">Προηγούμενη</button>
+              <button type="button" class="slide-nav-btn" id="nextSlideBtn">Επόμενη</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="section-canvas"></div>
     </section>
 
-    <!-- ΚΑΤΑΛΟΓΟΣ -->
+    <!-- 3. ΚΑΤΑΛΟΓΟΣ (#katalogos) -->
     <section id="katalogos" class="page-section">
       <div class="section-header reveal">
         <h2 class="section-title">Κατάλογος</h2>
       </div>
-      <div class="section-canvas"></div>
+
+      <div class="catalog-center reveal">
+        <div class="coming-soon-badge">
+          <div class="badge-emblem" aria-hidden="true"></div>
+          <span class="badge-kicker">Κατάλογος</span>
+          <span class="badge-divider"></span>
+          <p class="badge-title">Coming Soon</p>
+        </div>
+      </div>
     </section>
 
-    <!-- ΑΞΙΟΛΟΓΗΣΕΙΣ -->
+    <!-- 4. ΑΞΙΟΛΟΓΗΣΕΙΣ (#axiologiseis) -->
     <section id="axiologiseis" class="page-section">
       <div class="section-header reveal">
         <h2 class="section-title">Αξιολογήσεις</h2>
@@ -749,41 +1095,38 @@
       <div class="reviews-wrapper">
         <div class="reviews-grid">
           <article class="review-entry reveal">
-            <p class="review-quote">«Εξαιρετικό μαγαζί στην περιοχή. Αξίζει να το επισκεφτείτε — φοβερή ποιότητα κρεάτων, υπέροχο ψήσιμο, ασυναγώνιστες τιμές και πολύ ευγενικό προσωπικό. Με κλειστά μάτια αξίζει να επισκεφτείτε το διαμαντάκι της περιοχής.»</p>
+            <p class="review-quote">«Εξαιρετικό μαγαζί στην περιοχή!! Αξίζει να το επισκεφτείτε... Φοβερή ποιότητα κρεάτων, υπέροχο ψήσιμο, ασυναγώνιστες τιμές, πολύ ευγενικό προσωπικό!!! Με κλειστά μάτια αξίζει να επισκεφτείτε το διαμαντάκι της περιοχής!!! Μπράβο σας κι ευχαριστούμε για την τόσο υπέροχη εξυπηρέτηση!!!!»</p>
             <span class="review-author">Κριτική Google</span>
           </article>
 
           <article class="review-entry reveal">
-            <p class="review-quote">«Καθαρό μαγαζί. Νόστιμα φαγητά, δοκιμάσαμε κρεατικά, κολοκυθοκεφτέδες και μπουγιουρντί, και τίμιες μερίδες. Η εξυπηρέτηση μια χαρά με χαμόγελο χωρίς καθυστερήσεις.»</p>
+            <p class="review-quote">«Καθαρό μαγαζί. Νόστιμα φαγητά (δοκιμάσαμε κρεατικά) και τίμιες μερίδες. Η εξυπηρέτηση μια χαρά με χαμόγελο χωρίς καθυστερήσεις. Κολοκυθοκεφτέδες, μπουγιουρντί...»</p>
             <span class="review-author">Aggeliki Karabinaki</span>
           </article>
 
           <article class="review-entry reveal">
-            <p class="review-quote">«Πήγαμε τυχαία και ενθουσιαστήκαμε. Δοκιμάσαμε ψάρια και ήταν όλα ολόφρεσκα και πεντανόστιμα. Οι τιμές καταπληκτικές και η εξυπηρέτηση άριστη. Το συνιστώ ανεπιφύλακτα για ψαρομεζέδες και κρεατικά.»</p>
+            <p class="review-quote">«Πήγαμε τυχαία και ενθουσιαστήκαμε. Δοκιμάσαμε ψάρια και ήταν όλα ολόφρεσκα και πεντανόστιμα. Οι τιμές καταπληκτικές και η εξυπηρέτηση άριστη. Το συνιστώ ανεπιφύλακτα για ψαρομεζέδες και θα πάω ξανά να δοκιμάσω και κρεατικά.»</p>
             <span class="review-author">Maria Moirasgenti</span>
           </article>
 
           <article class="review-entry reveal">
-            <p class="review-quote">«Το επισκεφθήκαμε μεσημέρι για φαγητό. Σαν χώρος απλός, αυθεντικό μεζεδοπωλείο. Εξυπηρέτηση γρήγορη όπως και γρήγορο σερβίρισμα. Το φαγητό ό,τι παραγγείλαμε πολύ καλό. Θα ξανάρθουμε.»</p>
-            <span class="review-author">Νίκος Χαλβατζής</span>
+            <p class="review-quote">«Το επισκεφθήκαμε μεσημέρι για φαγητό. Σαν χώρος απλός, ταβέρνα. Εξυπηρέτηση γρήγορη όπως και γρήγορο σερβίρισμα. Το φαγητό ό,τι παραγγείλαμε πολύ καλό, φαίνεται στις φωτογραφίες. Θα ξανάρθουμε.»</p>
+            <span class="review-author">ΝΙΚΟΣ ΧΑΛΒΑΤΖΗΣ</span>
           </article>
         </div>
 
-        <div class="reviews-footer reveal">
-          <a href="https://www.google.com/maps/place/%CE%A4%CE%BF+%CE%A3%CF%84%CE%AD%CE%BA%CE%B9/@40.5222139,23.0538346,17z/data=!3m1!5s0x14a841b3cee61c13:0x62a00b48276886f6!4m17!1m10!3m9!1s0x14a841beb5cbe94f:0x318e84b0c250a81!2zzqTOvyDOo8-Ezq3Ous65!8m2!3d40.5222139!4d23.0538346!10e5!14m1!1BCgIgAQ!16s%2Fg%2F11kc_r8bdq!3m5!1s0x14a841beb5cbe94f:0x318e84b0c250a81!8m2!3d40.5222139!4d23.0538346!16s%2Fg%2F11kc_r8bdq?entry=ttu" target="_blank" rel="noopener noreferrer" class="reviews-live-link">Δείτε όλες τις αξιολογήσεις ζωντανά στο Google Maps</a>
+        <div class="reveal">
+          <a href="https://www.google.com/maps/place/%CE%A4%CE%BF+%CE%A3%CF%84%CE%AD%CE%BA%CE%B9/@40.5222139,23.0538346,17z/" target="_blank" rel="noopener noreferrer" class="reviews-live-link">Δείτε όλες τις αξιολογήσεις ζωντανά στο Google Maps</a>
         </div>
       </div>
-
-      <div class="section-canvas"></div>
     </section>
 
-    <!-- ΕΠΙΚΟΙΝΩΝΙΑ -->
+    <!-- 5. ΕΠΙΚΟΙΝΩΝΙΑ (#epikoinonia) -->
     <section id="epikoinonia" class="page-section">
       <div class="section-header reveal">
         <h2 class="section-title">Επικοινωνία</h2>
       </div>
 
-      <!-- Στοιχεία επικοινωνίας (χωρίς ωράριο, ευθυγραμμισμένα & συμμετρικά) -->
       <div class="contact-details reveal">
         <div class="contact-block">
           <span class="contact-label">Τηλέφωνο</span>
@@ -791,17 +1134,16 @@
         </div>
 
         <div class="contact-block">
-          <span class="contact-label">Facebook</span>
-          <span class="contact-value"><a href="https://www.facebook.com/p/%CE%A4%CE%BF-%CE%A3%CF%84%CE%B5%CE%BA%CE%B9-100063569586377/?locale=el_GR" target="_blank" rel="noopener noreferrer">Το Στέκι</a></span>
+          <span class="contact-label">Διεύθυνση</span>
+          <span class="contact-value"><a href="https://www.google.com/maps/place/%CE%A4%CE%BF+%CE%A3%CF%84%CE%AD%CE%BA%CE%B9/@40.5222139,23.0538346,17z/" target="_blank" rel="noopener noreferrer">Νέα Ραιδεστός, Θεσσαλονίκη</a></span>
         </div>
 
         <div class="contact-block">
-          <span class="contact-label">Τοποθεσία</span>
-          <span class="contact-value"><a href="https://www.google.com/maps/place/%CE%A4%CE%BF+%CE%A3%CF%84%CE%AD%CE%BA%CE%B9/@40.5222338,23.0461098,15z/data=!3m1!5s0x14a841b3cee61c13:0x62a00b48276886f6!4m10!1m2!2m1!1zzqTOvyDOo8-Ezq3Ous65!3m6!1s0x14a841beb5cbe94f:0x318e84b0c250a81!8m2!3d40.5222139!4d23.0538346!15sCg_OpM6_IM6jz4TOrc66zrlaESIPz4TOvyDPg8-Ezq3Ous65kgEKcmVzdGF1cmFudOABAA!16s%2Fg%2F11kc_r8bdq?entry=ttu" target="_blank" rel="noopener noreferrer">Νέα Ραιδεστός, Θεσσαλονίκη</a></span>
+          <span class="contact-label">Κοινωνικά Δίκτυα</span>
+          <span class="contact-value"><a href="https://www.facebook.com/p/%CE%A4%CE%BF-%CE%A3%CF%84%CE%B5%CE%BA%CE%B9-100063569586377/?locale=el_GR" target="_blank" rel="noopener noreferrer">Facebook</a></span>
         </div>
       </div>
 
-      <!-- Διαδραστικός Χάρτης Google Maps -->
       <div class="contact-map-wrapper reveal">
         <iframe
           class="contact-map-frame"
@@ -812,196 +1154,220 @@
         </iframe>
         <div class="contact-map-bar">
           <span>Το Στέκι — Μεζεδοπωλείο</span>
-          <a href="https://www.google.com/maps/place/%CE%A4%CE%BF+%CE%A3%CF%84%CE%AD%CE%BA%CE%B9/@40.5222338,23.0461098,15z/data=!3m1!5s0x14a841b3cee61c13:0x62a00b48276886f6!4m10!1m2!2m1!1zzqTOvyDOo8-Ezq3Ous65!3m6!1s0x14a841beb5cbe94f:0x318e84b0c250a81!8m2!3d40.5222139!4d23.0538346!15sCg_OpM6_IM6jz4TOrc66zrlaESIPz4TOvyDPg8-Ezq3Ous65kgEKcmVzdGF1cmFudOABAA!16s%2Fg%2F11kc_r8bdq?entry=ttu" target="_blank" rel="noopener noreferrer" class="contact-map-link">Άνοιγμα στο Google Maps</a>
+          <a href="https://www.google.com/maps/place/%CE%A4%CE%BF+%CE%A3%CF%84%CE%AD%CE%BA%CE%B9/@40.5222139,23.0538346,17z/" target="_blank" rel="noopener noreferrer" class="contact-map-link">Άνοιγμα στο Google Maps</a>
         </div>
       </div>
-
-      <div class="section-canvas"></div>
     </section>
 
   </main>
 
   <script>
-    // Δημιουργία PNG Favicon μέσω Canvas για καθολική συμβατότητα σε όλους τους browsers
-    (function generateFavicon() {
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 64;
-        canvas.height = 64;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        // Μαύρο ορθογώνιο έμβλημα στο κέντρο του τετραγώνου
-        ctx.fillStyle = '#0A0A0A';
-        ctx.fillRect(8, 0, 48, 64);
-
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 2.2;
-        ctx.lineCap = 'butt';
-
-        // Καμπύλες πιάτου (πάνω δεξιά)
-        ctx.beginPath();
-        ctx.arc(48, 0, 26, Math.PI * 0.52, Math.PI);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.arc(48, 4, 17, Math.PI * 0.52, Math.PI);
-        ctx.stroke();
-
-        // Ρευστή διαχωριστική γραμμή
-        ctx.beginPath();
-        ctx.moveTo(19, 0);
-        ctx.bezierCurveTo(19, 16, 27, 22, 27, 36);
-        ctx.bezierCurveTo(27, 48, 24, 56, 24, 64);
-        ctx.stroke();
-
-        // Ποτήρι (κάτω αριστερά)
-        ctx.beginPath();
-        ctx.moveTo(8, 22);
-        ctx.bezierCurveTo(16, 22, 20, 25, 20, 33);
-        ctx.bezierCurveTo(20, 41, 16, 45, 12, 46);
-        ctx.lineTo(12, 64);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(8, 44);
-        ctx.lineTo(12, 46);
-        ctx.stroke();
-
-        // Πιρούνι (κάτω μέση)
-        ctx.beginPath();
-        ctx.moveTo(35, 33);
-        ctx.lineTo(35, 42);
-        ctx.quadraticCurveTo(35, 46, 38, 47);
-        ctx.lineTo(38, 64);
-        ctx.moveTo(38, 33);
-        ctx.lineTo(38, 47);
-        ctx.moveTo(41, 33);
-        ctx.lineTo(41, 42);
-        ctx.quadraticCurveTo(41, 46, 38, 47);
-        ctx.stroke();
-
-        // Μαχαίρι (κάτω δεξιά)
-        ctx.beginPath();
-        ctx.moveTo(47, 64);
-        ctx.lineTo(47, 34);
-        ctx.bezierCurveTo(51, 34, 52, 40, 52, 47);
-        ctx.bezierCurveTo(52, 52, 50, 55, 47, 57);
-        ctx.stroke();
-
-        const faviconLink = document.getElementById('favicon');
-        if (faviconLink) {
-          faviconLink.href = canvas.toDataURL('image/png');
-        }
-      } catch (e) {
-        // Παραμένει το inline SVG favicon σε περίπτωση σφάλματος
-      }
-    })();
-
-    // Ομαλή απόκρυψη του Loading Screen
-    window.addEventListener('load', () => {
-      const loader = document.getElementById('loader');
-      setTimeout(() => {
+    // 1. Loading screen (~1750ms) + Typewriter εφέ στη hero λεζάντα
+    window.addEventListener('load', function () {
+      var loader = document.getElementById('loader');
+      setTimeout(function () {
         if (loader) {
           loader.classList.add('is-hidden');
         }
         document.body.classList.remove('is-loading');
 
-        // Ομαλό typewriter εφέ στην αρχική μετά το loading screen
-        const subtitleEl = document.getElementById('heroSubtitle');
+        var subtitleEl = document.getElementById('heroSubtitle');
         if (subtitleEl) {
-          const subtitleText = 'Εκλεκτές γεύσεις στην καρδιά της Νέας Ραιδεστού Θεσσαλονίκης';
-          const cursor = document.createElement('span');
+          var text = 'Εκλεκτές γεύσεις στην καρδιά της Νέας Ραιδεστού Θεσσαλονίκης';
+          var cursor = document.createElement('span');
           cursor.className = 'type-cursor';
-
-          let j = 0;
           subtitleEl.appendChild(cursor);
 
-          function typeSubtitle() {
-            if (j < subtitleText.length) {
-              cursor.before(document.createTextNode(subtitleText.charAt(j)));
-              j++;
-              setTimeout(typeSubtitle, 38);
+          var idx = 0;
+          function typeChar() {
+            if (idx < text.length) {
+              cursor.before(document.createTextNode(text.charAt(idx)));
+              idx++;
+              setTimeout(typeChar, 38);
             } else {
-              setTimeout(() => cursor.classList.add('is-done'), 1400);
+              setTimeout(function () {
+                cursor.classList.add('is-done');
+              }, 1400);
             }
           }
 
-          setTimeout(typeSubtitle, 300);
+          setTimeout(typeChar, 280);
         }
       }, 1750);
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const burgerBtn = document.getElementById('burgerBtn');
-      const mobileMenu = document.getElementById('mobileMenu');
-      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-      const desktopLinks = document.querySelectorAll('.nav-link');
-      const sections = document.querySelectorAll('.page-section, .hero-section');
+    document.addEventListener('DOMContentLoaded', function () {
+      // 2. Mobile Burger Menu
+      var burgerBtn = document.getElementById('burgerBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      var mobileLinks = document.querySelectorAll('.mobile-nav-link');
+      var desktopLinks = document.querySelectorAll('.nav-link');
+      var sections = document.querySelectorAll('.page-section, .hero-section');
 
-      // Άνοιγμα / Κλείσιμο Mobile Burger Menu
       function toggleMenu(forceState) {
-        const isOpen = typeof forceState === 'boolean'
+        var isOpen = typeof forceState === 'boolean'
           ? forceState
           : !mobileMenu.classList.contains('is-open');
 
         burgerBtn.classList.toggle('is-active', isOpen);
         mobileMenu.classList.toggle('is-open', isOpen);
         document.body.classList.toggle('menu-open', isOpen);
-        burgerBtn.setAttribute('aria-expanded', isOpen);
-        mobileMenu.setAttribute('aria-hidden', !isOpen);
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileMenu.setAttribute('aria-hidden', String(!isOpen));
       }
 
-      burgerBtn.addEventListener('click', () => toggleMenu());
+      if (burgerBtn) {
+        burgerBtn.addEventListener('click', function () {
+          toggleMenu();
+        });
+      }
 
-      // Κλείσιμο του mobile menu όταν επιλεγεί σελίδα
-      mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
           toggleMenu(false);
         });
       });
 
-      // Κλείσιμο με πλήκτρο Escape
-      document.addEventListener('keydown', (e) => {
+      document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
           toggleMenu(false);
         }
       });
 
-      // Smooth Reveal κατά το scroll (60fps IntersectionObserver)
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+      // 3. Editorial Slideshow (Ταυτότητα)
+      var slideshowContainer = document.getElementById('identitySlideshow');
+      var viewport = document.getElementById('slideshowViewport');
+      var slides = document.querySelectorAll('.slide-item');
+      var dots = document.querySelectorAll('.slide-dot');
+      var prevBtn = document.getElementById('prevSlideBtn');
+      var nextBtn = document.getElementById('nextSlideBtn');
+      var currentSlide = 0;
+      var autoPlayTimer = null;
+
+      function showSlide(index) {
+        if (!slides.length) return;
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle('is-active', i === currentSlide);
+        });
+
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('is-active', i === currentSlide);
+        });
+      }
+
+      function startAutoPlay() {
+        stopAutoPlay();
+        autoPlayTimer = setInterval(function () {
+          showSlide(currentSlide + 1);
+        }, 4800);
+      }
+
+      function stopAutoPlay() {
+        if (autoPlayTimer) {
+          clearInterval(autoPlayTimer);
+          autoPlayTimer = null;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          showSlide(currentSlide - 1);
+          startAutoPlay();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          showSlide(currentSlide + 1);
+          startAutoPlay();
+        });
+      }
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var targetIndex = parseInt(dot.getAttribute('data-slide'), 10);
+          if (!isNaN(targetIndex)) {
+            showSlide(targetIndex);
+            startAutoPlay();
+          }
+        });
+      });
+
+      // Keyboard navigation
+      if (slideshowContainer) {
+        slideshowContainer.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') {
+            showSlide(currentSlide - 1);
+            startAutoPlay();
+          } else if (e.key === 'ArrowRight') {
+            showSlide(currentSlide + 1);
+            startAutoPlay();
+          }
+        });
+
+        slideshowContainer.addEventListener('mouseenter', stopAutoPlay);
+        slideshowContainer.addEventListener('mouseleave', startAutoPlay);
+      }
+
+      // Touch swipe navigation
+      var touchStartX = 0;
+      if (viewport) {
+        viewport.addEventListener('touchstart', function (e) {
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            touchStartX = e.changedTouches[0].screenX;
+          }
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', function (e) {
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            var deltaX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(deltaX) > 40) {
+              if (deltaX < 0) {
+                showSlide(currentSlide + 1);
+              } else {
+                showSlide(currentSlide - 1);
+              }
+              startAutoPlay();
+            }
+          }
+        }, { passive: true });
+      }
+
+      startAutoPlay();
+
+      // 4. Smooth Scroll Reveal & Active Link Scroll Spy
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-visible');
             revealObserver.unobserve(entry.target);
           }
         });
-      }, {
-        threshold: 0.12
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        revealObserver.observe(el);
       });
 
-      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-      // Scroll Spy για ενημέρωση του ενεργού συνδέσμου πλοήγησης
-      const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+      var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-
-            desktopLinks.forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            var id = entry.target.getAttribute('id');
+            desktopLinks.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
             });
-
-            mobileLinks.forEach(link => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+            mobileLinks.forEach(function (link) {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
             });
           }
         });
-      }, {
-        rootMargin: '-40% 0px -50% 0px'
-      });
+      }, { rootMargin: '-40% 0px -50% 0px' });
 
-      sections.forEach(sec => sectionObserver.observe(sec));
+      sections.forEach(function (sec) {
+        sectionObserver.observe(sec);
+      });
     });
   </script>
 </body>
