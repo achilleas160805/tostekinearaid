@@ -329,12 +329,41 @@
     }
 
     /* ==========================================================================
-       MAIN SECTIONS (UNNUMBERED & EMPTY CANVASES)
+       HERO SECTION (ΑΡΧΙΚΗ ΜΕ stekir1.jpg)
        ========================================================================== */
     main {
       padding-top: var(--nav-height);
     }
 
+    .hero-section {
+      width: 100%;
+      height: calc(100vh - var(--nav-height));
+      min-height: 440px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: var(--nav-height);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.03);
+      transition: transform 1.4s var(--ease-out-expo);
+      will-change: transform;
+    }
+
+    body:not(.is-loading) .hero-image {
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       MAIN SECTIONS (UNNUMBERED & EMPTY CANVASES)
+       ========================================================================== */
     .page-section {
       min-height: calc(100vh - var(--nav-height));
       max-width: 1360px;
@@ -539,14 +568,14 @@
   <header class="site-header">
     <div class="header-inner">
 
-      <!-- Λογότυπο (stekilogo.jpg από το GitHub repository) -->
-      <a href="#taytotita" class="brand" aria-label="Το Στέκι Αρχική">
+      <!-- Λογότυπο (stekilogo.jpg) -->
+      <a href="#archiki" class="brand" aria-label="Το Στέκι Αρχική">
         <img src="stekilogo.jpg" alt="Το Στέκι Μεζεδοπωλείο" />
       </a>
 
       <!-- Μενού Υπολογιστή -->
       <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">
-        <a href="#taytotita" class="nav-link active">Ταυτότητα</a>
+        <a href="#taytotita" class="nav-link">Ταυτότητα</a>
         <a href="#katalogos" class="nav-link">Κατάλογος</a>
         <a href="#axiologiseis" class="nav-link">Αξιολογήσεις</a>
         <a href="#epikoinonia" class="nav-link">Επικοινωνία</a>
@@ -588,6 +617,11 @@
 
   <!-- ================= MAIN CONTENT ================= -->
   <main>
+
+    <!-- ΑΡΧΙΚΗ HERO ΦΩΤΟ (stekir1.jpg) -->
+    <section id="archiki" class="hero-section" aria-label="Αρχική">
+      <img src="stekir1.jpg" alt="Το Στέκι Μεζεδοπωλείο" class="hero-image" />
+    </section>
 
     <!-- ΤΑΥΤΟΤΗΤΑ -->
     <section id="taytotita" class="page-section">
@@ -764,7 +798,7 @@
       const mobileMenu = document.getElementById('mobileMenu');
       const mobileLinks = document.querySelectorAll('.mobile-nav-link');
       const desktopLinks = document.querySelectorAll('.nav-link');
-      const sections = document.querySelectorAll('.page-section');
+      const sections = document.querySelectorAll('.page-section, .hero-section');
 
       // Άνοιγμα / Κλείσιμο Mobile Burger Menu
       function toggleMenu(forceState) {
