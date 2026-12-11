@@ -352,13 +352,74 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      transform: scale(1.03);
+      filter: blur(2.5px);
+      transform: scale(1.04);
       transition: transform 1.4s var(--ease-out-expo);
       will-change: transform;
     }
 
     body:not(.is-loading) .hero-image {
-      transform: scale(1);
+      transform: scale(1.015);
+    }
+
+    .hero-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.16) 45%, rgba(0, 0, 0, 0.04) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-caption {
+      position: absolute;
+      left: clamp(20px, 4vw, 48px);
+      right: clamp(20px, 4vw, 48px);
+      bottom: clamp(32px, 6vw, 68px);
+      max-width: 1360px;
+      margin: 0 auto;
+      z-index: 2;
+      color: #ffffff;
+      pointer-events: none;
+    }
+    .hero-overlay-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: clamp(32px, 6vw, 72px) clamp(20px, 4vw, 48px);
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.25) 35%,
+        rgba(0, 0, 0, 0.05) 100%
+      );
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 3.4vw, 42px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+      min-height: 1.2em;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(14px, 1.5vw, 19px);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+      max-width: 680px;
+      min-height: 1.5em;
     }
 
     /* ==========================================================================
@@ -621,6 +682,10 @@
     <!-- ΑΡΧΙΚΗ HERO ΦΩΤΟ (stekir1.jpg) -->
     <section id="archiki" class="hero-section" aria-label="Αρχική">
       <img src="stekir1.jpg" alt="Το Στέκι Μεζεδοπωλείο" class="hero-image" />
+      <div class="hero-caption">
+        <h1 class="hero-title" id="heroTitle" aria-label="ΤΟ ΣΤΕΚΙ"></h1>
+        <p class="hero-subtitle" id="heroSubtitle" aria-label="Εκλεκτές γεύσεις στην καρδιά της Νέας Ραιδεστού Θεσσαλονίκης"></p>
+      </div>
     </section>
 
     <!-- ΤΑΥΤΟΤΗΤΑ -->
@@ -790,6 +855,46 @@
           loader.classList.add('is-hidden');
         }
         document.body.classList.remove('is-loading');
+
+        // Ομαλό typewriter εφέ στην αρχική μετά το loading screen
+        const titleEl = document.getElementById('heroTitle');
+        const subtitleEl = document.getElementById('heroSubtitle');
+        if (titleEl && subtitleEl) {
+          const titleText = 'ΤΟ ΣΤΕΚΙ';
+          const subtitleText = 'Εκλεκτές γεύσεις στην καρδιά της Νέας Ραιδεστού Θεσσαλονίκης';
+          const cursor = document.createElement('span');
+          cursor.className = 'type-cursor';
+
+          let i = 0;
+          let j = 0;
+
+          titleEl.appendChild(cursor);
+
+          function typeTitle() {
+            if (i < titleText.length) {
+              cursor.before(document.createTextNode(titleText.charAt(i)));
+              i++;
+              setTimeout(typeTitle, 85);
+            } else {
+              setTimeout(() => {
+                subtitleEl.appendChild(cursor);
+                typeSubtitle();
+              }, 260);
+            }
+          }
+
+          function typeSubtitle() {
+            if (j < subtitleText.length) {
+              cursor.before(document.createTextNode(subtitleText.charAt(j)));
+              j++;
+              setTimeout(typeSubtitle, 38);
+            } else {
+              setTimeout(() => cursor.classList.add('is-done'), 1400);
+            }
+          }
+
+          setTimeout(typeTitle, 300);
+        }
       }, 1750);
     });
 
