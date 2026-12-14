@@ -526,7 +526,7 @@
       font-weight: 600;
     }
 
-    /* Editorial Slideshow */
+    /* Editorial Slideshow (auto-play only) */
     .slideshow-wrapper {
       width: 100%;
       display: flex;
@@ -541,7 +541,6 @@
       border: 1px solid var(--border);
       background-color: #fafafa;
       overflow: hidden;
-      touch-action: pan-y;
     }
 
     .slide-item {
@@ -599,58 +598,6 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--muted);
-    }
-
-    .slideshow-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .slide-indicators {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .slide-dot {
-      width: 26px;
-      height: 1.5px;
-      background-color: var(--border);
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.35s ease, width 0.35s var(--ease-out-expo);
-    }
-
-    .slide-dot.is-active {
-      background-color: var(--fg);
-      width: 40px;
-    }
-
-    .slide-nav-buttons {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .slide-nav-btn {
-      background: transparent;
-      border: none;
-      font-family: inherit;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--fg);
-      cursor: pointer;
-      padding: 4px 0;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s ease, opacity 0.3s ease;
-    }
-
-    .slide-nav-btn:hover {
-      border-bottom-color: var(--fg);
     }
 
     /* ==========================================================================
@@ -1015,8 +962,8 @@
           <p class="identity-text">Κοντά σας πάνω από μία δεκαετία (από το 2015). Βασικό μας μέλημα η άρτια εξυπηρέτηση σας σε συνδυασμό με ένα ισχυρό γευστικό αποτέλεσμα που αρχίζει βεβαίως από ποιοτικές πρώτες ύλες. Εδώ μπορείτε να απολαύσετε τόσο θαλασσινά όσο και κρεατικά, μαζί με μια πλούσια ποικιλία συνοδευτικών και ποτών.</p>
         </div>
 
-        <!-- Δεξιά στήλη (50%, από κάτω στο κινητό): Editorial Slideshow -->
-        <div class="slideshow-wrapper reveal" id="identitySlideshow" tabindex="0" aria-label="Φωτογραφίες χώρου">
+        <!-- Δεξιά στήλη (50%, από κάτω στο κινητό): Auto-play Editorial Slideshow -->
+        <div class="slideshow-wrapper reveal" id="identitySlideshow" aria-label="Φωτογραφίες χώρου">
           <div class="slideshow-viewport" id="slideshowViewport">
             <div class="slide-item is-active" data-index="0">
               <img src="stek1.jpg" alt="Το Στέκι 1" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
@@ -1056,21 +1003,6 @@
                 <span class="slide-placeholder-mark"></span>
                 <span class="slide-placeholder-label">Φωτογραφία 05</span>
               </div>
-            </div>
-          </div>
-
-          <div class="slideshow-controls">
-            <div class="slide-indicators" id="slideIndicators">
-              <button type="button" class="slide-dot is-active" data-slide="0" aria-label="Φωτογραφία 1"></button>
-              <button type="button" class="slide-dot" data-slide="1" aria-label="Φωτογραφία 2"></button>
-              <button type="button" class="slide-dot" data-slide="2" aria-label="Φωτογραφία 3"></button>
-              <button type="button" class="slide-dot" data-slide="3" aria-label="Φωτογραφία 4"></button>
-              <button type="button" class="slide-dot" data-slide="4" aria-label="Φωτογραφία 5"></button>
-            </div>
-
-            <div class="slide-nav-buttons">
-              <button type="button" class="slide-nav-btn" id="prevSlideBtn">Προηγούμενη</button>
-              <button type="button" class="slide-nav-btn" id="nextSlideBtn">Επόμενη</button>
             </div>
           </div>
         </div>
@@ -1241,108 +1173,24 @@
         }
       });
 
-      // 3. Editorial Slideshow (Ταυτότητα)
-      var slideshowContainer = document.getElementById('identitySlideshow');
-      var viewport = document.getElementById('slideshowViewport');
+      // 3. Editorial Slideshow (Ταυτότητα) — ΑΥΤΟΜΑΤΟ ΜΟΝΟ
       var slides = document.querySelectorAll('.slide-item');
-      var dots = document.querySelectorAll('.slide-dot');
-      var prevBtn = document.getElementById('prevSlideBtn');
-      var nextBtn = document.getElementById('nextSlideBtn');
       var currentSlide = 0;
-      var autoPlayTimer = null;
 
       function showSlide(index) {
         if (!slides.length) return;
         currentSlide = (index + slides.length) % slides.length;
-
         slides.forEach(function (slide, i) {
           slide.classList.toggle('is-active', i === currentSlide);
         });
-
-        dots.forEach(function (dot, i) {
-          dot.classList.toggle('is-active', i === currentSlide);
-        });
       }
 
-      function startAutoPlay() {
-        stopAutoPlay();
-        autoPlayTimer = setInterval(function () {
+      if (slides.length) {
+        showSlide(0);
+        setInterval(function () {
           showSlide(currentSlide + 1);
         }, 4800);
       }
-
-      function stopAutoPlay() {
-        if (autoPlayTimer) {
-          clearInterval(autoPlayTimer);
-          autoPlayTimer = null;
-        }
-      }
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', function () {
-          showSlide(currentSlide - 1);
-          startAutoPlay();
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', function () {
-          showSlide(currentSlide + 1);
-          startAutoPlay();
-        });
-      }
-
-      dots.forEach(function (dot) {
-        dot.addEventListener('click', function () {
-          var targetIndex = parseInt(dot.getAttribute('data-slide'), 10);
-          if (!isNaN(targetIndex)) {
-            showSlide(targetIndex);
-            startAutoPlay();
-          }
-        });
-      });
-
-      // Keyboard navigation
-      if (slideshowContainer) {
-        slideshowContainer.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowLeft') {
-            showSlide(currentSlide - 1);
-            startAutoPlay();
-          } else if (e.key === 'ArrowRight') {
-            showSlide(currentSlide + 1);
-            startAutoPlay();
-          }
-        });
-
-        slideshowContainer.addEventListener('mouseenter', stopAutoPlay);
-        slideshowContainer.addEventListener('mouseleave', startAutoPlay);
-      }
-
-      // Touch swipe navigation
-      var touchStartX = 0;
-      if (viewport) {
-        viewport.addEventListener('touchstart', function (e) {
-          if (e.changedTouches && e.changedTouches.length > 0) {
-            touchStartX = e.changedTouches[0].screenX;
-          }
-        }, { passive: true });
-
-        viewport.addEventListener('touchend', function (e) {
-          if (e.changedTouches && e.changedTouches.length > 0) {
-            var deltaX = e.changedTouches[0].screenX - touchStartX;
-            if (Math.abs(deltaX) > 40) {
-              if (deltaX < 0) {
-                showSlide(currentSlide + 1);
-              } else {
-                showSlide(currentSlide - 1);
-              }
-              startAutoPlay();
-            }
-          }
-        }, { passive: true });
-      }
-
-      startAutoPlay();
 
       // 4. Smooth Scroll Reveal & Active Link Scroll Spy
       var revealObserver = new IntersectionObserver(function (entries) {
