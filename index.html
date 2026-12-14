@@ -526,7 +526,7 @@
       font-weight: 600;
     }
 
-    /* Editorial Slideshow (auto-play only) */
+    /* Editorial Slideshow (auto-play only — smooth crossfade) */
     .slideshow-wrapper {
       width: 100%;
       display: flex;
@@ -547,16 +547,21 @@
       position: absolute;
       inset: 0;
       opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.75s var(--ease-out-expo), visibility 0.75s;
+      pointer-events: none;
+      transform: scale(1.02);
+      transition: opacity 1.25s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 1.25s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       align-items: center;
       justify-content: center;
+      will-change: opacity, transform;
+      z-index: 0;
     }
 
     .slide-item.is-active {
       opacity: 1;
-      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1);
       z-index: 1;
     }
 
@@ -566,6 +571,17 @@
       object-fit: cover;
       object-position: center;
       display: block;
+      flex-shrink: 0;
+    }
+
+    /* stek4.jpg: περιστροφή οριζόντια ώστε να γεμίζει πλήρως το 4:3 χωρίς bezels/cropping */
+    .slide-item img.rotate-horizontal {
+      width: 75%;
+      height: 133.3333%;
+      transform: rotate(-90deg);
+      transform-origin: center center;
+      object-fit: cover;
+      object-position: center;
     }
 
     /* Καθαρή υποδοχή αν η εικόνα δεν έχει ανέβει ακόμη */
@@ -990,7 +1006,7 @@
             </div>
 
             <div class="slide-item" data-index="3">
-              <img src="stek4.jpg" alt="Το Στέκι 4" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
+              <img src="stek4.jpg" alt="Το Στέκι 4" class="rotate-horizontal" onerror="this.style.display='none'; this.parentElement.classList.add('is-empty');" />
               <div class="slide-placeholder">
                 <span class="slide-placeholder-mark"></span>
                 <span class="slide-placeholder-label">Φωτογραφία 04</span>
